@@ -1,0 +1,63 @@
+# Flutter/Dart
+# Build outputs (exclude to save space)
+/build/
+/.dart_tool/
+.packages
+.pub-cache/
+.pub/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# ============================================
+# 🔐 SENSITIVE FILES - DO NOT COMMIT
+# ============================================
+
+# Firebase Admin SDK Keys
+functions/firebase-admin-sdk.json
+.firebaserc
+firebase.json
+
+# Android Signing Keys
+android/key.properties
+android/app/google-services.json
+*.jks
+*.keystore
+
+# iOS Certificates and Provisioning Profiles
+ios/Runner/GoogleService-Info.plist
+ios/Runner/Certificates.p12
+ios/Runner/ProvisioningProfile.mobileprovision
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Private Configuration Files
+lib/config/private_config.dart
+lib/firebase/firebase_options.dart
+
+# Node modules (for Cloud Functions)
+functions/node_modules/
+functions/.env
+functions/.env.local
+
+# Sensitive seed data
+seed_products.py
+seed_data_*.json
+
+# Keep lib/ directory for source code!

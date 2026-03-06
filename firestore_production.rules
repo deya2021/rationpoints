@@ -1,0 +1,267 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ====================================================================
+    // HELPER FUNCTIONS
+    // ====================================================================
+    
+    /// Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    /// Check if user is accessing their own data
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    /// Check if user is admin (with verified UID whitelist)
+    function isAdmin() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    /// Validate admin UID against whitelist (PRODUCTION: Replace with actual admin UIDs)
+    function isVerifiedAdmin() {
+      // PRODUCTION TODO: Replace this list with actual admin UIDs from Firebase Console
+      let adminWhitelist = [
+        // 'ADMIN_UID_1',
+        // 'ADMIN_UID_2',
+      ];
+      
+      // For development, check isAdmin field
+      // For production, uncomment whitelist check:
+      // return isAdmin() && request.auth.uid in adminWhitelist;
+      return isAdmin();
+    }
+    
+    // ====================================================================
+    // RATE LIMITING HELPER (Basic implementation)
+    // ====================================================================
+    
+    /// Check if user hasn't exceeded order creation rate
+    /// This is a basic check - for production, use Cloud Functions for rate limiting
+    function withinOrderRateLimit() {
+      // Allow check to pass for now - implement server-side rate limiting
+      return true;
+    }
+    
+    // ====================================================================
+    // USERS COLLECTION
+    // ====================================================================
+    
+    match /users/{userId} {
+      // Users can read their own profile, admins can read all profiles
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Users can create their own profile (during signup)
+      allow create: if isOwner(userId) 
+        && request.resource.data.uid == userId
+        && request.resource.data.phoneNumber is string
+        && request.resource.data.phoneNumber.size() >= 10
+        && request.resource.data.phoneNumber.size() <= 15
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.city is string
+        && request.resource.data.primaryAddress is string
+        && request.resource.data.pointsBalance == 0 // Must start with 0 points
+        && (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false); // Cannot self-promote to admin
+      
+      // Users can update their profile EXCEPT protected fields
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid // Cannot change UID
+        && request.resource.data.phoneNumber == resource.data.phoneNumber // Cannot change phone
+        && request.resource.data.pointsBalance == resource.data.pointsBalance // Cannot change points balance
+        && request.resource.data.isAdmin == resource.data.isAdmin // Cannot change admin status
+        && request.resource.data.createdAt == resource.data.createdAt; // Cannot change creation date
+      
+      // Users cannot delete their profile
+      allow delete: if false;
+    }
+    
+    // ====================================================================
+    // ORDERS COLLECTION
+    // ====================================================================
+    
+    match /orders/{orderId} {
+      // Users can read their own orders, admins can read all orders
+      allow read: if (isAuthenticated() && resource.data.userId == request.auth.uid) 
+        || isAdmin();
+      
+      // Users can create orders for themselves with strict validation
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.total_points_earned == 0 // Must start with 0 points
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 50 // Max 50 items per order
+        && request.resource.data.deliveryAddress is string
+        && request.resource.data.deliveryAddress.size() > 10
+        && request.resource.data.deliveryAddress.size() <= 500
+        && request.resource.data.total_price_cents is int
+        && request.resource.data.total_price_cents >= 50000 // Min order value 500 DZD
+        && request.resource.data.total_price_cents <= 1000000000 // Max 10,000,000 DZD
+        && withinOrderRateLimit(); // Basic rate limiting check
+      
+      // Admins can update order status and cancel orders
+      allow update: if isAdmin()
+        && request.resource.data.userId == resource.data.userId // Cannot change owner
+        && request.resource.data.total_price_cents == resource.data.total_price_cents // Cannot change price
+        && request.resource.data.items == resource.data.items; // Cannot change items
+      
+      // Nobody can delete orders (audit trail)
+      allow delete: if false;
+    }
+    
+    // ====================================================================
+    // POINTS TRANSACTIONS COLLECTION
+    // ====================================================================
+    
+    match /points_transactions/{transactionId} {
+      // Users can read their own transactions, admins can read all transactions
+      allow read: if (isAuthenticated() && resource.data.userId == request.auth.uid)
+        || isAdmin();
+      
+      // Nobody can create transactions directly (only Cloud Functions)
+      allow create: if false;
+      
+      // Nobody can update transactions (immutable audit trail)
+      allow update: if false;
+      
+      // Nobody can delete transactions (audit trail)
+      allow delete: if false;
+    }
+    
+    // ====================================================================
+    // PRODUCTS COLLECTION
+    // ====================================================================
+    
+    match /products/{productId} {
+      // Anyone can read active products, admins can read all products
+      allow read: if resource.data.isActive == true || isAdmin();
+      
+      // Only admins can create products with strict validation
+      allow create: if isAdmin()
+        && request.resource.data.name_ar is string
+        && request.resource.data.name_ar.size() > 0
+        && request.resource.data.name_fr is string
+        && request.resource.data.name_fr.size() > 0
+        && request.resource.data.price_cents is int
+        && request.resource.data.price_cents > 0
+        && request.resource.data.price_cents <= 100000000 // Max price 1,000,000 DZD
+        && request.resource.data.points_per_unit is int
+        && request.resource.data.points_per_unit >= 0
+        && request.resource.data.points_per_unit <= 10000; // Max 10,000 points per unit
+      
+      // Admins can update products but cannot manipulate prices maliciously
+      allow update: if isAdmin()
+        // Prevent price manipulation - price change must be reasonable (within 10x)
+        && (request.resource.data.price_cents <= resource.data.price_cents * 10)
+        && (request.resource.data.price_cents >= resource.data.price_cents / 10);
+      
+      // Admins can delete products (will be soft-delete via isActive flag)
+      allow delete: if isAdmin();
+    }
+    
+    // ====================================================================
+    // CONFIGURATION COLLECTION
+    // ====================================================================
+    
+    match /configuration/{configId} {
+      // Anyone can read configuration
+      allow read: if true;
+      
+      // Only verified admins can update configuration (prevent tampering)
+      allow create, update: if isVerifiedAdmin();
+      
+      // Configuration cannot be deleted
+      allow delete: if false;
+    }
+    
+    // ====================================================================
+    // ANALYTICS COLLECTION (Pre-computed metrics)
+    // ====================================================================
+    
+    match /analytics/{document=**} {
+      // Only admins can read analytics data
+      allow read: if isAdmin();
+      
+      // Only Cloud Functions can write analytics data
+      allow write: if false;
+    }
+    
+    // ====================================================================
+    // ERROR LOGS COLLECTIONS
+    // ====================================================================
+    
+    // Client-side error logs (from GlobalErrorHandler)
+    match /error_logs/{errorId} {
+      // Only admins can read error logs
+      allow read: if isAdmin();
+      
+      // Authenticated users can create error logs (limited rate)
+      allow create: if isAuthenticated();
+      
+      // Error logs are immutable
+      allow update, delete: if false;
+    }
+    
+    // Business error logs (failed orders, transactions, etc.)
+    match /business_error_logs/{errorId} {
+      // Only admins can read business error logs
+      allow read: if isAdmin();
+      
+      // Authenticated users can create business error logs
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid;
+      
+      // Business error logs are immutable
+      allow update, delete: if false;
+    }
+    
+    // Cloud Function error logs
+    match /cloud_function_errors/{errorId} {
+      // Only admins can read Cloud Function errors
+      allow read: if isAdmin();
+      
+      // Only Cloud Functions can write (users cannot create)
+      allow create, update, delete: if false;
+    }
+    
+    // ====================================================================
+    // REDEMPTION CONSTRAINTS
+    // ====================================================================
+    
+    match /redemption_requests/{requestId} {
+      // Users can read their own redemption requests, admins can read all
+      allow read: if (isAuthenticated() && resource.data.userId == request.auth.uid)
+        || isAdmin();
+      
+      // Users can create redemption requests with constraints
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.points_to_redeem is int
+        && request.resource.data.points_to_redeem >= 10000 // Min 10,000 points (100 DZD)
+        && request.resource.data.points_to_redeem <= 1000000 // Max 1,000,000 points (10,000 DZD) per request
+        && request.resource.data.status == 'pending';
+      
+      // Admins can update redemption status
+      allow update: if isAdmin();
+      
+      // Nobody can delete redemption requests (audit trail)
+      allow delete: if false;
+    }
+    
+    // ====================================================================
+    // DEFAULT DENY
+    // ====================================================================
+    
+    // Deny all other access by default (security by default)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "@@locale": "ar",
+  
+  "appName": "نقاط الحصص",
+  "@appName": {
+    "description": "The application name"
+  },
+  
+  "welcome": "مرحباً",
+  "login": "تسجيل الدخول",
+  "logout": "تسجيل الخروج",
+  "phone": "رقم الهاتف",
+  "phoneNumber": "رقم الهاتف",
+  "enterPhone": "أدخل رقم هاتفك",
+  "sendCode": "إرسال الرمز",
+  "verifyCode": "تحقق من الرمز",
+  "enterCode": "أدخل رمز التحقق",
+  "verify": "تحقق",
+  "resendCode": "إعادة إرسال الرمز",
+  
+  "profile": "الملف الشخصي",
+  "fullName": "الاسم الكامل",
+  "city": "المدينة",
+  "address": "العنوان",
+  "householdSize": "عدد أفراد الأسرة",
+  "save": "حفظ",
+  "edit": "تعديل",
+  "cancel": "إلغاء",
+  
+  "catalog": "المتجر",
+  "products": "المنتجات",
+  "productDetails": "تفاصيل المنتج",
+  "price": "السعر",
+  "points": "النقاط",
+  "pointsPerUnit": "نقاط لكل وحدة",
+  "addToCart": "أضف إلى السلة",
+  "outOfStock": "غير متوفر",
+  
+  "cart": "السلة",
+  "emptyCart": "السلة فارغة",
+  "quantity": "الكمية",
+  "remove": "إزالة",
+  "subtotal": "المجموع الفرعي",
+  "discount": "الخصم",
+  "total": "المجموع",
+  "checkout": "الدفع",
+  "placeOrder": "تقديم الطلب",
+  
+  "orders": "الطلبات",
+  "orderHistory": "سجل الطلبات",
+  "orderDetails": "تفاصيل الطلب",
+  "orderNumber": "رقم الطلب",
+  "orderDate": "تاريخ الطلب",
+  "orderStatus": "حالة الطلب",
+  "pending": "قيد الانتظار",
+  "preparing": "قيد التحضير",
+  "outForDelivery": "في طريق التسليم",
+  "completed": "مكتمل",
+  "cancelled": "ملغي",
+  
+  "wallet": "المحفظة",
+  "pointsBalance": "رصيد النقاط",
+  "currentBalance": "الرصيد الحالي",
+  "transactions": "المعاملات",
+  "transactionHistory": "سجل المعاملات",
+  "earned": "مكتسب",
+  "redeemed": "مستبدل",
+  "pointsEarned": "نقاط مكتسبة",
+  "pointsRedeemed": "نقاط مستبدلة",
+  
+  "redemption": "الاستبدال",
+  "redeemPoints": "استبدال النقاط",
+  "minRedemption": "الحد الأدنى للاستبدال",
+  "redeemAsDiscount": "استبدال كخصم",
+  "requestCashout": "طلب صرف نقدي",
+  "redemptionSuccess": "تم الاستبدال بنجاح",
+  "redemptionSuccessMessage": "تم استبدال نقاطك بنجاح",
+  "redemptionConfirmation": "تأكيد الاستبدال",
+  "redemptionInfo": "معلومات الاستبدال",
+  "insufficientPoints": "نقاط غير كافية",
+  "needMorePoints": "تحتاج إلى",
+  "morePoints": "نقطة إضافية",
+  "conversionRate": "معدل التحويل",
+  "selectAmount": "اختر المبلغ",
+  "youWillReceive": "ستحصل على",
+  "confirmRedemption": "تأكيد الاستبدال",
+  "currencyReceived": "المبلغ المستلم",
+  "newBalance": "الرصيد الجديد",
+  "backToWallet": "العودة إلى المحفظة",
+  "balance": "الرصيد",
+  "viewAll": "عرض الكل",
+  "noTransactions": "لا توجد معاملات حتى الآن",
+  "tapToViewOrder": "اضغط لعرض تفاصيل الطلب",
+  
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "french": "الفرنسية",
+  "english": "الإنجليزية",
+  "changeLanguage": "تغيير اللغة",
+  
+  "error": "خطأ",
+  "success": "نجاح",
+  "loading": "جار التحميل...",
+  "retry": "إعادة المحاولة",
+  "ok": "حسناً",
+  "yes": "نعم",
+  "no": "لا",
+  "confirm": "تأكيد",
+  
+  "deliveryAddress": "عنوان التسليم",
+  "paymentMethod": "طريقة الدفع",
+  "cashOnDelivery": "الدفع عند الاستلام",
+  "orderConfirmation": "تأكيد الطلب",
+  "orderPlacedSuccess": "تم تقديم الطلب بنجاح",
+  
+  "pointsWillEarn": "ستكسب {points} نقطة",
+  "@pointsWillEarn": {
+    "description": "Points that will be earned",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "currency": "{amount} وحدة",
+  "@currency": {
+    "description": "Currency amount",
+    "placeholders": {
+      "amount": {
+        "type": "num"
+      }
+    }
+  },
+  
+  "pointsValue": "{points} نقطة",
+  "@pointsValue": {
+    "description": "Points value",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "searchProducts": "ابحث عن المنتجات",
+  "noProductsFound": "لم يتم العثور على منتجات",
+  "viewDetails": "عرض التفاصيل",
+  "unit": "وحدة",
+  "youWillEarn": "ستكسب {points} نقطة",
+  "@youWillEarn": {
+    "description": "Points to be earned",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "cartSummary": "ملخص السلة",
+  "itemsInCart": "{count} منتج في السلة",
+  "@itemsInCart": {
+    "description": "Number of items in cart",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proceedToCheckout": "متابعة إلى الدفع",
+  "continueShopping": "متابعة التسوق",
+  "removeFromCart": "إزالة من السلة",
+  "updateQuantity": "تحديث الكمية",
+  "minOrderValue": "الحد الأدنى للطلب {amount} {currency}",
+  "@minOrderValue": {
+    "description": "Minimum order value message",
+    "placeholders": {
+      "amount": {
+        "type": "num"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "maxItemsExceeded": "تجاوزت الحد الأقصى {max} منتج",
+  "@maxItemsExceeded": {
+    "description": "Maximum items exceeded message",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "totalItems": "إجمالي المنتجات: {count}",
+  "@totalItems": {
+    "description": "Total items count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addedToCart": "تمت الإضافة إلى السلة",
+  "removedFromCart": "تمت الإزالة من السلة",
+  "cartCleared": "تم إفراغ السلة",
+  "clearCart": "إفراغ السلة",
+  "confirmClearCart": "هل تريد إفراغ السلة؟",
+  "home": "الرئيسية",
+  
+  "checkoutTitle": "إتمام الطلب",
+  "orderSummary": "ملخص الطلب",
+  "editAddress": "تعديل العنوان",
+  "confirmOrder": "تأكيد الطلب",
+  "placingOrder": "جار تقديم الطلب...",
+  "orderCreated": "تم إنشاء الطلب بنجاح",
+  "orderCreationFailed": "فشل إنشاء الطلب",
+  "addressRequired": "العنوان مطلوب",
+  "minOrderNotMet": "لم يتم الوصول للحد الأدنى للطلب",
+  "maxQuantityExceeded": "تجاوزت الحد الأقصى للكمية",
+  "itemsCount": "{count} منتج",
+  "@itemsCount": {
+    "description": "Number of items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "orderConfirmed": "تم تأكيد طلبك",
+  "orderIdLabel": "رقم الطلب",
+  "pointsWillBeAdded": "سيتم إضافة النقاط قريباً",
+  "goToOrders": "الذهاب إلى الطلبات",
+  "thankYouForOrder": "شكراً لطلبك!",
+  
+  "myOrders": "طلباتي",
+  "noOrders": "لا توجد طلبات",
+  "noOrdersDescription": "ليس لديك أي طلبات حتى الآن",
+  "startShopping": "ابدأ التسوق",
+  "orderCreatedAt": "تاريخ الإنشاء",
+  "orderTotal": "إجمالي الطلب",
+  "orderPoints": "النقاط المكتسبة",
+  
+  "itemsOrdered": "المنتجات المطلوبة",
+  "unitPrice": "سعر الوحدة",
+  "lineTotal": "المجموع",
+  "orderItemsCount": "{count} منتج",
+  "@orderItemsCount": {
+    "description": "Number of items in order",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsProcessing": "جار معالجة النقاط...",
+  "orderTotalPrice": "إجمالي السعر",
+  "orderTotalPoints": "إجمالي النقاط",
+  
+  "adminDashboard": "لوحة تحكم المسؤول",
+  "adminDashboardSubtitle": "إدارة نظام نقاط الحصص",
+  "welcomeAdmin": "مرحباً، مسؤول",
+  "adminFeatures": "ميزات المسؤول",
+  "admin": "مسؤول",
+  "adminAccessRequired": "يتطلب وصول المسؤول",
+  "accessDenied": "تم رفض الوصول",
+  
+  "productManagement": "إدارة المنتجات",
+  "manageProducts": "إدارة المنتجات",
+  "addProduct": "إضافة منتج",
+  "editProduct": "تعديل منتج",
+  "productName": "اسم المنتج",
+  "productAdded": "تمت إضافة المنتج بنجاح",
+  "productUpdated": "تم تحديث المنتج بنجاح",
+  "productDeleted": "تم حذف المنتج بنجاح",
+  "noProducts": "لا توجد منتجات",
+  "addFirstProduct": "أضف منتجك الأول",
+  "confirmDelete": "تأكيد الحذف",
+  "deleteProductConfirm": "هل أنت متأكد من حذف هذا المنتج؟",
+  "fillRequiredFields": "الرجاء ملء جميع الحقول المطلوبة",
+  "showInactive": "إظهار غير النشط",
+  "hideInactive": "إخفاء غير النشط",
+  "stock": "المخزون",
+  "imageUrl": "رابط الصورة",
+  "description": "الوصف",
+  
+  "orderMonitoring": "مراقبة الطلبات",
+  "manageOrders": "إدارة الطلبات",
+  "allOrders": "جميع الطلبات",
+  "totalOrders": "إجمالي الطلبات",
+  "revenue": "الإيرادات",
+  "customer": "العميل",
+  "startPreparing": "بدء التحضير",
+  "markCompleted": "وضع علامة مكتمل",
+  "confirmCancel": "تأكيد الإلغاء",
+  "cancelOrderConfirm": "هل أنت متأكد من إلغاء هذا الطلب؟",
+  "statusUpdated": "تم تحديث الحالة بنجاح",
+  "statusManagement": "إدارة الحالة",
+  "orderNotFound": "لم يتم العثور على الطلب",
+  "orderInformation": "معلومات الطلب",
+  "customerInformation": "معلومات العميل",
+  "items": "المنتجات",
+  "totalEarned": "إجمالي المكتسب",
+  
+  "userManagement": "إدارة المستخدمين",
+  "manageUsers": "إدارة المستخدمين",
+  "noUsers": "لا يوجد مستخدمون",
+  "members": "الأعضاء",
+  "totalSpent": "إجمالي المنفق",
+  "awardBonusPoints": "منح نقاط إضافية",
+  "awardPoints": "منح نقاط",
+  "pointsToAward": "النقاط المراد منحها",
+  "enterPositiveNumber": "الرجاء إدخال رقم موجب",
+  "invalidPoints": "قيمة نقاط غير صالحة",
+  "reason": "السبب",
+  "reasonRequired": "السبب مطلوب",
+  "award": "منح",
+  "viewTransactions": "عرض المعاملات",
+  "userNotFound": "لم يتم العثور على المستخدم",
+  "user": "مستخدم",
+  
+  "manageConfig": "الإعدادات",
+  "appConfiguration": "إعدادات التطبيق",
+  "comingSoon": "قريباً",
+  "delete": "حذف",
+  
+  "analytics": "التحليلات والتقارير",
+  "viewAnalytics": "عرض الإحصاءات والتقارير",
+  "ordersOverTime": "الطلبات عبر الوقت",
+  "revenueByDay": "الإيرادات حسب اليوم",
+  "pointsEarnedVsRedeemed": "النقاط: المكتسبة مقابل المستردة",
+  "topProducts": "المنتجات الأكثر مبيعاً",
+  "activeRecently": "نشط مؤخراً",
+  "timeRange": "النطاق الزمني",
+  "last7Days": "آخر 7 أيام",
+  "last30Days": "آخر 30 يوماً",
+  "thisYear": "هذا العام",
+  "refresh": "تحديث",
+  
+  "totalUsers": "إجمالي المستخدمين",
+  "activeUsers": "المستخدمون النشطون",
+  "completedOrdersPercent": "نسبة الطلبات المكتملة",
+  "totalRevenue": "إجمالي الإيرادات",
+  "totalPointsEarned": "إجمالي النقاط المكتسبة",
+  "totalPointsRedeemed": "إجمالي النقاط المستردة",
+  "bonusPointsAwarded": "تم منح النقاط الإضافية بنجاح",
+  "days": "أيام",
+  "ordersCount": "الطلبات",
+  "pointsEarned": "النقاط المكتسبة",
+  "pointsRedeemed": "النقاط المستردة"
+}
