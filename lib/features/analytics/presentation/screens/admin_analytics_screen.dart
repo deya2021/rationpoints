@@ -168,7 +168,7 @@ class _AdminAnalyticsScreenState extends ConsumerState<AdminAnalyticsScreen> {
           label: l10n.totalRevenue ?? 'Total Revenue',
           value: metrics.totalRevenueDecimal.toStringAsFixed(2),
           color: Colors.green,
-          subtitle: 'د.ج', // DZD currency symbol
+          subtitle: 'أ.م', // MRU currency symbol
         ),
         KPICard(
           icon: Icons.stars,

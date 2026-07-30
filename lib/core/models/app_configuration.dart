@@ -9,8 +9,8 @@ class AppConfiguration {
   final int minOrderValueCents; // Minimum 500 units = 50000 cents
   final double maxDiscountRate; // Maximum 50% = 0.5
   final int maxItemsPerOrder; // Maximum 50 items
-  final String currencySymbol; // "د.ج" for Algerian Dinar
-  final String currencyCode; // "DZD"
+  final String currencySymbol; // "أ.م" for Mauritanian Ouguiya
+  final String currencyCode; // "MRU"
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -77,8 +77,8 @@ class AppConfiguration {
       minOrderValueCents: data['min_order_value_cents'] as int? ?? 50000,
       maxDiscountRate: (data['max_discount_rate'] as num?)?.toDouble() ?? 0.5,
       maxItemsPerOrder: data['max_items_per_order'] as int? ?? 50,
-      currencySymbol: data['currency_symbol'] as String? ?? 'د.ج',
-      currencyCode: data['currency_code'] as String? ?? 'DZD',
+      currencySymbol: data['currency_symbol'] as String? ?? 'أ.م',
+      currencyCode: data['currency_code'] as String? ?? 'MRU',
       createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       updatedAt: (data['updatedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
@@ -108,8 +108,8 @@ class AppConfiguration {
       minOrderValueCents: 50000,
       maxDiscountRate: 0.5,
       maxItemsPerOrder: 50,
-      currencySymbol: 'د.ج',
-      currencyCode: 'DZD',
+      currencySymbol: 'أ.م',
+      currencyCode: 'MRU',
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );

@@ -48,12 +48,12 @@ class CartItemModel {
   double get totalPriceDecimal => totalPriceCents / 100.0;
 
   /// Format unit price with currency
-  String formatUnitPrice({String currencySymbol = 'د.ج'}) {
+  String formatUnitPrice({String currencySymbol = 'أ.م'}) {
     return '${unitPriceDecimal.toStringAsFixed(2)} $currencySymbol';
   }
 
   /// Format total price with currency
-  String formatTotalPrice({String currencySymbol = 'د.ج'}) {
+  String formatTotalPrice({String currencySymbol = 'أ.م'}) {
     return '${totalPriceDecimal.toStringAsFixed(2)} $currencySymbol';
   }
 

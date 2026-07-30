@@ -140,6 +140,7 @@ class AuthRemoteDataSource {
       } else {
         // Create new user with initial points balance
         final userData = {
+          'uid': uid,
           'phoneNumber': phoneNumber,
           'fullName': fullName,
           'city': city,
@@ -147,8 +148,9 @@ class AuthRemoteDataSource {
           'householdSize': householdSize,
           'preferredLanguage': preferredLanguage,
           'pointsBalance': 0, // Initialize with 0 points
+          'isAdmin': false,
           'createdAt': Timestamp.fromDate(now),
-          'updatedAt': null,
+          'updatedAt': Timestamp.fromDate(now),
         };
 
         await userRef.set(userData);

@@ -42,7 +42,7 @@ class OrderConfirmationScreen extends ConsumerWidget {
           }
 
           final totalPrice = order.totalPriceCents / 100.0;
-          final currencySymbol = 'د.ج'; // TODO: Get from config
+          final currencySymbol = 'أ.م'; // TODO: Get from config
 
           return SingleChildScrollView(
             child: Padding(

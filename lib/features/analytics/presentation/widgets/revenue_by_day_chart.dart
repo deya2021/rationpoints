@@ -87,7 +87,7 @@ class RevenueByDayChart extends StatelessWidget {
             }
             final dataPoint = data[groupIndex];
             return BarTooltipItem(
-              '${dataPoint.label}\n${dataPoint.value.toStringAsFixed(2)} د.ج',
+              '${dataPoint.label}\n${dataPoint.value.toStringAsFixed(2)} أ.م',
               const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,

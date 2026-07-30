@@ -190,7 +190,7 @@ class CartScreen extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '${totalDecimal.toStringAsFixed(2)} د.ج',
+                    '${totalDecimal.toStringAsFixed(2)} أ.م',
                     style: theme.textTheme.titleLarge?.copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.bold,
@@ -226,7 +226,7 @@ class CartScreen extends ConsumerWidget {
                               child: Text(
                                 l10n.minOrderValue(
                                   config.minOrderValueDecimal,
-                                  'د.ج',
+                                  'أ.م',
                                 ),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onErrorContainer,

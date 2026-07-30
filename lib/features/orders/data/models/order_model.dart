@@ -33,7 +33,7 @@ class OrderModel {
   double get totalPriceDecimal => totalPriceCents / 100.0;
 
   /// Format total price with currency
-  String formatTotalPrice({String currencySymbol = 'د.ج'}) {
+  String formatTotalPrice({String currencySymbol = 'أ.م'}) {
     return '${totalPriceDecimal.toStringAsFixed(2)} $currencySymbol';
   }
 

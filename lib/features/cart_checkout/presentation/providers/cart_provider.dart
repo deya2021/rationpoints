@@ -141,7 +141,7 @@ class CartNotifier extends StateNotifier<List<CartItemModel>> {
   }
 
   /// Format total price with currency
-  String formatTotalPrice({String currencySymbol = 'د.ج'}) {
+  String formatTotalPrice({String currencySymbol = 'أ.م'}) {
     return '${totalPriceDecimal.toStringAsFixed(2)} $currencySymbol';
   }
 

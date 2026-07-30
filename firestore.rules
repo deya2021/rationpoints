@@ -1,177 +1,32 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // ====================================================================
-    // HELPER FUNCTIONS
-    // ====================================================================
-    
-    /// Check if user is authenticated
     function isAuthenticated() {
       return request.auth != null;
     }
-    
-    /// Check if user is accessing their own data
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
     }
-    
-    /// Check if request is coming from Cloud Function (server-side)
-    function isServerRequest() {
-      // Cloud Functions use service account, which won't have request.auth
-      // This is a simplified check - in production, use more robust validation
-      return request.auth == null || request.auth.token.firebase.sign_in_provider == 'custom';
-    }
-    
-    /// Check if user is admin
-    function isAdmin() {
-      return isAuthenticated() && 
-             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
-    }
-    
-    // ====================================================================
-    // USERS COLLECTION
-    // ====================================================================
-    
     match /users/{userId} {
-      // Users can read their own profile, admins can read all profiles
-      allow read: if isOwner(userId) || isAdmin();
-      
-      // Users can create their own profile (during signup)
-      allow create: if isOwner(userId) 
-        && request.resource.data.uid == userId
-        && request.resource.data.phoneNumber is string
-        && request.resource.data.fullName is string
-        && request.resource.data.city is string
-        && request.resource.data.primaryAddress is string
-        && request.resource.data.pointsBalance == 0; // Must start with 0 points
-      
-      // Users can update their profile EXCEPT protected fields
-      // Admins cannot modify isAdmin field to prevent privilege escalation
-      allow update: if isOwner(userId)
-        && request.resource.data.uid == resource.data.uid // Cannot change UID
-        && request.resource.data.pointsBalance == resource.data.pointsBalance // Cannot change points balance
-        && request.resource.data.isAdmin == resource.data.isAdmin // Cannot change admin status
-        && request.resource.data.createdAt == resource.data.createdAt; // Cannot change creation date
-      
-      // Users cannot delete their profile
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
       allow delete: if false;
     }
-    
-    // ====================================================================
-    // ORDERS COLLECTION
-    // ====================================================================
-    
     match /orders/{orderId} {
-      // Users can read their own orders, admins can read all orders
-      allow read: if (isAuthenticated() && resource.data.userId == request.auth.uid) 
-        || isAdmin();
-      
-      // Users can create orders for themselves
-      allow create: if isAuthenticated()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.total_points_earned == 0 // Must start with 0 points
-        && request.resource.data.items is list
-        && request.resource.data.items.size() > 0
-        && request.resource.data.items.size() <= 50 // Max 50 items per order
-        && request.resource.data.deliveryAddress is string
-        && request.resource.data.deliveryAddress.size() > 0
-        && request.resource.data.total_price_cents is int
-        && request.resource.data.total_price_cents >= 50000; // Min order value 500 units
-      
-      // Admins can update order status (pending → preparing → out_for_delivery → completed)
-      // Users CANNOT update their orders
-      allow update: if isAdmin()
-        && request.resource.data.userId == resource.data.userId // Cannot change owner
-        && request.resource.data.total_price_cents == resource.data.total_price_cents; // Cannot change price
-      
-      // Users CANNOT delete orders
-      allow delete: if false;
-    }
-    
-    // ====================================================================
-    // POINTS TRANSACTIONS COLLECTION
-    // ====================================================================
-    
-    match /points_transactions/{transactionId} {
-      // Users can read their own transactions, admins can read all transactions
-      allow read: if (isAuthenticated() && resource.data.userId == request.auth.uid)
-        || isAdmin();
-      
-      // Users CANNOT create transactions
-      // Only Cloud Functions can create transactions
-      allow create: if false;
-      
-      // Users CANNOT update transactions
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
       allow update: if false;
-      
-      // Users CANNOT delete transactions
       allow delete: if false;
     }
-    
-    // ====================================================================
-    // PRODUCTS COLLECTION
-    // ====================================================================
-    
     match /products/{productId} {
-      // Anyone can read active products, admins can read all products
-      allow read: if resource.data.isActive == true || isAdmin();
-      
-      // Only admins can create/update/delete products
-      allow create: if isAdmin()
-        && request.resource.data.name_ar is string
-        && request.resource.data.name_fr is string
-        && request.resource.data.price_cents is int
-        && request.resource.data.price_cents > 0
-        && request.resource.data.points_per_unit is int
-        && request.resource.data.points_per_unit >= 0;
-      
-      allow update: if isAdmin();
-      
-      allow delete: if isAdmin();
-    }
-    
-    // ====================================================================
-    // CONFIGURATION COLLECTION
-    // ====================================================================
-    
-    match /configuration/{configId} {
-      // Anyone can read configuration
       allow read: if true;
-      
-      // Only admins can update configuration
-      // For now, we'll disable this (manage via Firebase Console)
-      allow create, update, delete: if false;
-    }
-    
-    // ====================================================================
-    // ANALYTICS COLLECTION (Optional - for pre-computed metrics)
-    // ====================================================================
-    
-    match /analytics/{document=**} {
-      // Only admins can read analytics data
-      allow read: if isAdmin();
-      
-      // Only Cloud Functions can write analytics data
       allow write: if false;
     }
-    
-    // ====================================================================
-    // CLOUD FUNCTION ERROR LOGS (Optional - for monitoring)
-    // ====================================================================
-    
-    match /cloud_function_errors/{errorId} {
-      // Only Cloud Functions can write error logs
-      allow read: if false;
+    match /configuration/{configId} {
+      allow read: if true;
       allow write: if false;
     }
-    
-    // ====================================================================
-    // DEFAULT DENY
-    // ====================================================================
-    
-    // Deny all other access by default
     match /{document=**} {
       allow read, write: if false;
     }

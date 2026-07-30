@@ -162,7 +162,7 @@ class OrderHistoryScreen extends ConsumerWidget {
     final statusIcon = _getStatusIcon(order.status);
     final formattedDate = DateFormat.yMMMd().add_Hm().format(order.createdAt);
     final totalPrice = order.totalPriceCents / 100.0;
-    final currencySymbol = 'د.ج'; // TODO: Get from config
+    final currencySymbol = 'أ.م'; // TODO: Get from config
 
     // Shorten order ID for display (e.g., #RP-000123)
     final shortOrderId = '#RP-${order.id.substring(order.id.length - 6)}';

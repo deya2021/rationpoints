@@ -26,7 +26,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   /// Validate phone number format
-  /// Accepts formats like: +213XXXXXXXXX or 0XXXXXXXXX
+  /// Accepts formats like: +222XXXXXXXX or 0XXXXXXXX
   String? _validatePhoneNumber(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your phone number';
@@ -35,32 +35,32 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // Remove spaces and special characters
     final cleaned = value.replaceAll(RegExp(r'[^\d+]'), '');
 
-    // Check for Algerian format: +213 followed by 9 digits
-    // or local format: 0 followed by 9 digits
-    if (cleaned.startsWith('+213')) {
-      if (cleaned.length != 13) {
-        return 'Phone number must be in format +213XXXXXXXXX';
+    // Check for Mauritanian format: +222 followed by 8 digits
+    // or local format: 0 followed by 8 digits
+    if (cleaned.startsWith('+222')) {
+      if (cleaned.length != 12) {
+        return 'Phone number must be in format +222XXXXXXXX';
       }
     } else if (cleaned.startsWith('0')) {
-      if (cleaned.length != 10) {
-        return 'Phone number must be in format 0XXXXXXXXX';
+      if (cleaned.length != 9) {
+        return 'Phone number must be in format 0XXXXXXXX';
       }
     } else {
-      return 'Phone number must start with +213 or 0';
+      return 'Phone number must start with +222 or 0';
     }
 
     return null;
   }
 
-  /// Format phone number to E.164 format (+213XXXXXXXXX)
+  /// Format phone number to E.164 format (+222XXXXXXXX)
   String _formatPhoneNumber(String value) {
     final cleaned = value.replaceAll(RegExp(r'[^\d+]'), '');
 
-    if (cleaned.startsWith('+213')) {
+    if (cleaned.startsWith('+222')) {
       return cleaned;
     } else if (cleaned.startsWith('0')) {
-      // Convert 0XXXXXXXXX to +213XXXXXXXXX
-      return '+213${cleaned.substring(1)}';
+      // Convert 0XXXXXXXX to +222XXXXXXXX
+      return '+222${cleaned.substring(1)}';
     }
 
     return cleaned;
@@ -160,7 +160,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   autofocus: true,
                   decoration: InputDecoration(
                     labelText: l10n.phoneNumber,
-                    hintText: '+213XXXXXXXXX',
+                    hintText: '+222XXXXXXXX',
                     prefixIcon: const Icon(Icons.phone),
                     suffixIcon: _isPhoneValid
                         ? Icon(

@@ -279,7 +279,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     AppLocalizations l10n,
   ) {
     final totalPrice = totalPriceCents / 100.0;
-    final currencySymbol = config.currencySymbol ?? 'د.ج';
+    final currencySymbol = config.currencySymbol ?? 'أ.م';
 
     return Card(
       elevation: 2,

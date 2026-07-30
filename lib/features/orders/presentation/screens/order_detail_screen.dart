@@ -230,7 +230,7 @@ class OrderDetailScreen extends ConsumerWidget {
   Widget _buildItemCard(OrderItemModel item, AppLocalizations l10n, ThemeData theme) {
     final unitPrice = item.unitPriceCents / 100.0;
     final subtotal = item.totalPriceCents / 100.0;
-    final currencySymbol = 'د.ج'; // TODO: Get from config
+    final currencySymbol = 'أ.م'; // TODO: Get from config
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -318,7 +318,7 @@ class OrderDetailScreen extends ConsumerWidget {
   /// Build order summary card
   Widget _buildOrderSummary(OrderModel order, AppLocalizations l10n, ThemeData theme) {
     final totalPrice = order.totalPriceCents / 100.0;
-    final currencySymbol = 'د.ج'; // TODO: Get from config
+    final currencySymbol = 'أ.م'; // TODO: Get from config
 
     return Card(
       elevation: 2,

@@ -49,7 +49,7 @@ class AnalyticsMetrics {
   }
 
   /// Format revenue with currency symbol
-  String formatRevenue({String currencySymbol = 'د.ج'}) {
+  String formatRevenue({String currencySymbol = 'أ.م'}) {
     return '${totalRevenueDecimal.toStringAsFixed(2)} $currencySymbol';
   }
 

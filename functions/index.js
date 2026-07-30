@@ -433,6 +433,153 @@ exports.awardBonusPoints = functions
   });
 
 // =============================================================================
+// CLOUD FUNCTION: redeemPoints (HARDENED)
+// =============================================================================
+
+exports.redeemPoints = functions
+  .runWith({
+    timeoutSeconds: 30,
+    memory: '256MB',
+  })
+  .https.onCall(async (data, context) => {
+    const startTime = Date.now();
+    
+    try {
+      // =====================================================================
+      // AUTHENTICATION
+      // =====================================================================
+      
+      if (!context.auth) {
+        throw new functions.https.HttpsError(
+          'unauthenticated',
+          'User must be authenticated'
+        );
+      }
+      
+      const userId = context.auth.uid;
+      
+      // =====================================================================
+      // INPUT VALIDATION
+      // =====================================================================
+      
+      const { pointsToRedeem } = data;
+      
+      if (typeof pointsToRedeem !== 'number' || pointsToRedeem <= 0) {
+        throw new functions.https.HttpsError('invalid-argument', 'Points must be positive');
+      }
+      
+      if (pointsToRedeem > CONFIG.MAX_REDEMPTION_AMOUNT) {
+        throw new functions.https.HttpsError(
+          'invalid-argument',
+          `Redemption cannot exceed ${CONFIG.MAX_REDEMPTION_AMOUNT} points`
+        );
+      }
+      
+      console.log(`[redeemPoints] User ${userId} requesting ${pointsToRedeem} points redemption`);
+      
+      // =====================================================================
+      // FETCH CONFIGURATION
+      // =====================================================================
+      
+      const configDoc = await db.collection('configuration').doc('app_config').get();
+      const config = configDoc.exists ? configDoc.data() : {};
+      const minRedemptionPoints = config.min_redemption_points || 1000;
+      const pointsPerCurrency = config.points_per_currency || 100;
+      
+      if (pointsToRedeem < minRedemptionPoints) {
+        throw new functions.https.HttpsError(
+          'failed-precondition',
+          `Minimum redemption is ${minRedemptionPoints} points`
+        );
+      }
+      
+      // =====================================================================
+      // ATOMIC TRANSACTION WITH RETRY
+      // =====================================================================
+      
+      const result = await retryWithBackoff(async () => {
+        return await db.runTransaction(async (transaction) => {
+          const userRef = db.collection('users').doc(userId);
+          const userDoc = await transaction.get(userRef);
+          
+          if (!userDoc.exists) {
+            throw new functions.https.HttpsError('not-found', 'User not found');
+          }
+          
+          const userData = userDoc.data();
+          const currentBalance = userData.pointsBalance || 0;
+          
+          // Check sufficient balance
+          if (currentBalance < pointsToRedeem) {
+            throw new functions.https.HttpsError(
+              'failed-precondition',
+              `Insufficient balance. Current: ${currentBalance}, Requested: ${pointsToRedeem}`
+            );
+          }
+          
+          const newBalance = currentBalance - pointsToRedeem;
+          const redeemedAmountInCurrency = pointsToRedeem / pointsPerCurrency;
+          
+          // Validate balance won't go negative
+          if (newBalance < 0) {
+            throw new functions.https.HttpsError('internal', 'Balance underflow detected');
+          }
+          
+          // Update user balance
+          transaction.update(userRef, {
+            pointsBalance: newBalance,
+            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          });
+          
+          // Create transaction record
+          const transactionRef = db.collection('points_transactions').doc();
+          transaction.set(transactionRef, {
+            userId: userId,
+            type: 'redemption',
+            points_delta: -pointsToRedeem,
+            balance_before: currentBalance,
+            balance_after: newBalance,
+            description: `Redeemed ${pointsToRedeem} points for ${redeemedAmountInCurrency.toFixed(2)} currency`,
+            source: 'redemption',
+            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+          });
+          
+          return { currentBalance, newBalance, redeemedAmountInCurrency };
+        });
+      });
+      
+      const duration = Date.now() - startTime;
+      console.log(`[redeemPoints] SUCCESS - ${pointsToRedeem} points redeemed in ${duration}ms`);
+      
+      return {
+        success: true,
+        userId,
+        pointsRedeemed: pointsToRedeem,
+        ...result,
+        processingTimeMs: duration,
+      };
+      
+    } catch (error) {
+      const duration = Date.now() - startTime;
+      console.error(`[redeemPoints] ERROR after ${duration}ms:`, error);
+      
+      await logError('redeemPoints', { 
+        userId: context.auth?.uid,
+        pointsToRedeem: data.pointsToRedeem 
+      }, error);
+      
+      if (error.code) {
+        throw error;
+      }
+      
+      throw new functions.https.HttpsError(
+        'internal',
+        `Failed to redeem points: ${error.message}`
+      );
+    }
+  });
+
+// =============================================================================
 // EXPORTS
 // =============================================================================
 

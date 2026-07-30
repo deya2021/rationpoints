@@ -8,7 +8,7 @@ class ProductModel {
   final String nameFr;
   final String descriptionAr;
   final String descriptionFr;
-  final int priceCents; // Price in cents (e.g., 45000 = 450.00 DZD)
+  final int priceCents; // Price in cents (e.g., 45000 = 450.00 MRU)
   final String unitLabelAr;
   final String unitLabelFr;
   final int pointsPerUnit;
@@ -74,8 +74,8 @@ class ProductModel {
   /// Convert price in cents to decimal format (e.g., 45000 → 450.00)
   double get priceDecimal => priceCents / 100.0;
 
-  /// Format price with currency symbol (e.g., "450.00 د.ج")
-  String formatPrice({String currencySymbol = 'د.ج'}) {
+  /// Format price with currency symbol (e.g., "450.00 أ.م")
+  String formatPrice({String currencySymbol = 'أ.م'}) {
     return '${priceDecimal.toStringAsFixed(2)} $currencySymbol';
   }
 

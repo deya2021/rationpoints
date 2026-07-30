@@ -87,7 +87,7 @@ class RedemptionConfirmationScreen extends StatelessWidget {
                     _buildDetailRow(
                       Icons.attach_money,
                       l10n.currencyReceived ?? 'Currency Received',
-                      '${currencyReceived.toStringAsFixed(2)} د.ج',
+                      '${currencyReceived.toStringAsFixed(2)} أ.م',
                       Colors.green,
                       theme,
                     ),

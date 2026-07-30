@@ -7,7 +7,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 class FirebaseConfig {
   /// Toggle between emulator and real Firebase
   /// Set to false for production
-  static const bool useEmulator = true; // TODO: Set to false for production
+  static const bool useEmulator = false;
 
   /// Emulator host (use 10.0.2.2 for Android emulator, localhost for iOS simulator/web)
   static const String emulatorHost = 'localhost';
