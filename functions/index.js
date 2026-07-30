@@ -131,7 +131,7 @@ async function logError(functionName, context, error) {
       error_message: error.message,
       error_code: error.code || 'unknown',
       stack_trace: error.stack,
-      timestamp: admin.firestore.FieldValue.serverTimestamp(),
+      timestamp: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
     });
   } catch (logError) {
     console.error(`[ErrorLogging] Failed to log error:`, logError);
@@ -239,14 +239,14 @@ exports.onOrderCreated = functions
           transaction.update(orderRef, {
             total_points_earned: totalPointsEarned,
             items: updatedItems,
-            points_calculated_at: admin.firestore.FieldValue.serverTimestamp(),
-            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            points_calculated_at: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           // Update user balance
           transaction.update(userRef, {
             pointsBalance: newBalance,
-            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           // Create transaction record
@@ -259,7 +259,7 @@ exports.onOrderCreated = functions
             balance_after: newBalance,
             orderId: orderId,
             description: `Points earned from order`,
-            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+            createdAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           return { currentBalance, newBalance, totalPointsEarned };
@@ -379,7 +379,7 @@ exports.awardBonusPoints = functions
           // Update user balance
           transaction.update(userRef, {
             pointsBalance: newBalance,
-            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           // Create transaction record
@@ -392,7 +392,7 @@ exports.awardBonusPoints = functions
             balance_after: newBalance,
             description: `Admin bonus: ${reason}`,
             awarded_by: adminUid,
-            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+            createdAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           return { currentBalance, newBalance };
@@ -528,7 +528,7 @@ exports.redeemPoints = functions
           // Update user balance
           transaction.update(userRef, {
             pointsBalance: newBalance,
-            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           // Create transaction record
@@ -541,7 +541,7 @@ exports.redeemPoints = functions
             balance_after: newBalance,
             description: `Redeemed ${pointsToRedeem} points for ${redeemedAmountInCurrency.toFixed(2)} currency`,
             source: 'redemption',
-            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+            createdAt: admin.firestore.admin.firestore.FieldValue.serverTimestamp(),
           });
           
           return { currentBalance, newBalance, redeemedAmountInCurrency };
